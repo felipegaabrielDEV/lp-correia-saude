@@ -22,6 +22,7 @@
         quem_somos: "Olá! Vim pelo site da Correia e quero falar com a equipe.",
         regiao: "Olá! Vim pelo site da Correia e quero saber se vocês atendem no meu bairro.",
         particular: "Olá! Vim pelo site da Correia e quero saber como funciona o atendimento particular em casa.",
+        provas: "Olá! Vim pelo site da Correia e quero saber mais sobre o acompanhamento em casa.",
         horarios: "Olá! Vim pelo site da Correia e quero combinar um horário de atendimento em casa.",
         faq: "Olá! Vim pelo site da Correia e tenho uma dúvida sobre a fisioterapia em casa."
     };
