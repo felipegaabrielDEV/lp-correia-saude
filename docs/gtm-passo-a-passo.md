@@ -40,7 +40,7 @@ Todos, menos o `consent_update`, levam `event_id` (único), para as plataformas 
 | `form_open` | Abriu o formulário | `form_id`, `cta_position` |
 | `form_start` | Mexeu no primeiro campo | `form_id`, `cta_position` |
 | `form_error` | Tentou enviar com erro | `form_id`, `error_fields` |
-| `generate_lead` | **Envio válido** | `form_id`, `cta_position`, `perfil_paciente`, `convenio`, `visit_origin`, `ec_phone_sha256` |
+| `generate_lead` | **Envio válido** | `form_id`, `cta_position`, `perfil_paciente`, `visit_origin`, `ec_phone_sha256` |
 | `click_whatsapp` | Seguiu para o WhatsApp | `cta_position`, `link_url` |
 | `section_view` | Viu metade de uma seção por 1 s (uma vez por visita) | `section_name` |
 | `consent_update` | Escolheu no aviso de cookies | `consent_analytics`, `consent_marketing` |
@@ -50,9 +50,8 @@ Todos, menos o `consent_update`, levam `event_id` (único), para as plataformas 
 - `form_id`: sempre `whatsapp_lead`.
 - `cta_position` (o botão que abriu o formulário): `menu`, `menu_mobile`, `hero`, `para_quem`, `como_funciona`, `cuidados`, `quem_somos`, `regiao`, `plano`, `horarios`, `faq`, `cta_final`, `rodape`, `botao_flutuante`. A posição nunca carrega queixa nem tratamento de interesse.
 - `perfil_paciente`: `proprio`, `pai_mae` ou `outro_familiar`.
-- `convenio`: `plano`, `particular` ou `nao_sei`.
 - `visit_origin`: `meta_ads`, `google_ads`, `instagram_bio`, `google_perfil` ou `direto`, lido das UTMs (seção 9).
-- `error_fields`: campos com erro, separados por vírgula: `paciente`, `convenio`, `nome`, `whatsapp`.
+- `error_fields`: campos com erro, separados por vírgula: `paciente`, `nome`, `whatsapp`.
 - `section_name`: `para_quem`, `em_numeros`, `como_funciona`, `cuidados`, `quem_somos`, `o_que_nos_liga`, `atendimento`, `duvidas`.
 - `link_url`: o endereço do WhatsApp **sem** a mensagem (só `https://wa.me/<número>` ou o link da Tintim).
 - `ec_phone_sha256`: telefone embaralhado (SHA-256 de `+55DDDNÚMERO`), só para as conversões otimizadas do Google Ads. É apagado do `dataLayer` logo depois do evento.
@@ -87,7 +86,7 @@ Se a pessoa retirar uma permissão em "Preferências de cookies" (rodapé), o si
 
 **Variáveis da camada de dados** (versão 2). Nome = `DLV - ` + chave:
 
-`event_id` · `form_id` · `cta_position` · `perfil_paciente` · `convenio` · `visit_origin` · `error_fields` · `link_url` · `section_name` · `consent_analytics` · `consent_marketing` · `ec_phone_sha256`
+`event_id` · `form_id` · `cta_position` · `perfil_paciente` · `visit_origin` · `error_fields` · `link_url` · `section_name` · `consent_analytics` · `consent_marketing` · `ec_phone_sha256`
 
 **JavaScript personalizado** `JS - Dados EC Google Ads` (para quando o Google Ads entrar):
 
@@ -125,7 +124,7 @@ Nas tags de carregamento (Google tag, Meta Base, Clarity), use **"Opções de di
 | Tag | Tipo | Acionador | Consentimento | Configuração |
 |---|---|---|---|---|
 | **GA4 - Google tag** | Tag do Google | Inicialização + `CE - consent_update` (uma vez por página) | `analytics_storage` | ID `{{C - GA4 ID}}`. No GA4: **Google Signals desligado** |
-| **GA4 - generate_lead** | Evento do GA4 | `CE - generate_lead` | `analytics_storage` | Nome `generate_lead`; parâmetros `form_id`, `cta_position`, `perfil_paciente`, `convenio`, `visit_origin`. **Não** enviar `ec_phone_sha256`. No GA4, marcar `generate_lead` como **evento principal** |
+| **GA4 - generate_lead** | Evento do GA4 | `CE - generate_lead` | `analytics_storage` | Nome `generate_lead`; parâmetros `form_id`, `cta_position`, `perfil_paciente`, `visit_origin`. **Não** enviar `ec_phone_sha256`. No GA4, marcar `generate_lead` como **evento principal** |
 | **GA4 - interações** | Evento do GA4 | `CE - click_whatsapp`, `CE - form_open`, `CE - form_start`, `CE - form_error`, `CE - section_view` | `analytics_storage` | Nome `{{Event}}`; parâmetros `cta_position`, `form_id`, `section_name`, `error_fields` |
 | **Meta - Base + PageView** | HTML personalizado | Todas as páginas + `CE - consent_update` (uma vez por página) | `ad_storage` | código 8.1 |
 | **Meta - Lead** | HTML personalizado | `CE - generate_lead` | `ad_storage` | código 8.2 · Sequenciamento: depois de "Meta - Base + PageView" |

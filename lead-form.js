@@ -29,7 +29,6 @@
     const sucesso = document.getElementById("lead-sucesso");
     const campos = {
         paciente: document.getElementById("lead-paciente"),
-        convenio: document.getElementById("lead-convenio"),
         nome: form.elements.nome,
         whatsapp: form.elements.whatsapp
     };
@@ -100,7 +99,6 @@
     /* ---------- Validação ---------- */
     const regras = {
         paciente: () => Boolean(valorDe("paciente")),
-        convenio: () => Boolean(valorDe("convenio")),
         nome: () => campos.nome.value.trim().length >= 2,
         whatsapp: () => telefoneValido(campos.whatsapp.value)
     };
@@ -197,8 +195,7 @@
         const respostas = {
             nome: campos.nome.value.trim().replace(/\s+/g, " "),
             whatsapp: formatarTelefone(campos.whatsapp.value),
-            paciente: valorDe("paciente"),
-            convenio: valorDe("convenio")
+            paciente: valorDe("paciente")
         };
         const wa = window.correiaWhats || {};
         const mensagem = [
@@ -206,21 +203,19 @@
             "",
             `*Nome:* ${respostas.nome}`,
             `*WhatsApp:* ${respostas.whatsapp}`,
-            `*Quem será atendido:* ${textoDaEscolha("paciente")}`,
-            `*Plano de saúde ou particular:* ${textoDaEscolha("convenio")}`
+            `*Quem será atendido:* ${textoDaEscolha("paciente")}`
         ].join("\n");
         const origem = origemDaVisita();
         const numero = wa.numero || (document.querySelector('meta[name="whatsapp-number"]')?.content || "").replace(/\D/g, "");
         const base = LINKS_POR_ORIGEM[origem] || (numero ? `https://wa.me/${numero}` : "https://wa.me/");
         const url = `${base}${base.includes("?") ? "&" : "?"}text=${encodeURIComponent(mensagem)}`;
 
-        // Rastreamento: só as respostas de múltipla escolha (quem será atendido e plano ou particular não são dado de saúde).
+        // Rastreamento: só as respostas de múltipla escolha (quem será atendido não é dado de saúde).
         // O nome nunca vai; o telefone só embaralhado, e é apagado do dataLayer logo depois.
         const lead = {
             form_id: "whatsapp_lead",
             cta_position: posicaoRastreio(origemBotao),
             perfil_paciente: respostas.paciente,
-            convenio: respostas.convenio,
             visit_origin: origem
         };
         if (hashTelefone && telefoneDoHash === e164(campos.whatsapp.value)) lead.ec_phone_sha256 = hashTelefone;
