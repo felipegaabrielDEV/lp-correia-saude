@@ -893,3 +893,59 @@ body.lead-aberto { overflow: hidden; }
 }
 @media (max-width: 359px) { .prova { flex-basis: 86%; } }
 @media (prefers-reduced-motion: reduce) { .prova, .prova img, .prova::after, .prova figcaption, .prova-simbolo, .prova-tag, .prova-play { transition: none; } .prova-play::before { animation: none; } }
+
+/* ==========================================================================
+   Revisão visual (03/12/2026): ritmo entre as seções, cartões e alinhamentos
+   Só estilo: HTML, textos, imagens e pendências não mudam. Para desfazer, apague este bloco.
+   ========================================================================== */
+:root {
+    --marfim: #FBF8F0;                       /* o tom claro mais aberto da paleta (creme-claro) */
+    --filete: rgba(201, 154, 118, .34);      /* filete rosado na divisa entre duas seções claras */
+    --cartao-fundo: #FFFCF6;                 /* cartões: um passo mais claro que qualquer fundo de seção */
+    --cartao-borda: rgba(201, 154, 118, .42);/* contorno rosado fino, o mesmo tom da moldura da faixa verde */
+    --cartao-sombra: 0 1px 2px rgba(44, 48, 18, .05), 0 18px 34px -24px rgba(44, 48, 18, .38);
+}
+
+/* 1) Ritmo entre as seções: três tons claros da paleta (marfim, creme e areia) em sequência pensada, para duas seções
+   vizinhas nunca terem o mesmo tom, e um filete rosado fino marcando a divisa entre duas seções claras.
+   Sequência: Para quem é (creme → areia) · Em números (areia profunda) · Como funciona (verde) · Cuidados (creme) ·
+   Quem somos (areia) · O que nos liga (marfim) · Provas (verde) · Atendimento (areia) · Dúvidas (creme) · Chamada (verde) */
+/* Em números: areia mais profunda, para os cartões claros saltarem (e para não se fundir com o fim de "Para quem é") */
+#numeros { background: #E8DEC3; box-shadow: inset 0 1px 0 var(--filete); }
+#quem-somos { box-shadow: inset 0 1px 0 var(--filete); }
+#valores { background: var(--marfim); box-shadow: inset 0 1px 0 var(--filete); }
+#duvidas { box-shadow: inset 0 1px 0 var(--filete); }
+
+/* 2) Cartões: um passo mais claros que o fundo, com contorno rosado fino e sombra curta e suave (sem peso) */
+.numero, .cuidado, .info-cartao, .credenciais li, .membro:not(.membro-vago), .faq-item, .valor-creme {
+    background: var(--cartao-fundo); border-color: var(--cartao-borda); box-shadow: var(--cartao-sombra);
+}
+.cuidado { border-top-color: var(--terracota); }
+/* o cartão de pendência continua vazado e tracejado, para não parecer um serviço confirmado */
+.cuidado.cuidado-pendente { background: transparent; border: 1px dashed var(--salvia); box-shadow: none; }
+.membro-vago { border-color: rgba(144, 143, 104, .55); }
+/* Em números: filete terracota no topo (como em Cuidados), ícone num círculo e a fonte separada por uma linha */
+.numero { border-top: 3px solid var(--terracota); }
+.numero::after { display: none; }
+.numero svg { box-sizing: content-box; width: 22px; height: 22px; padding: 11px; margin-bottom: 10px; border-radius: 50%; background: var(--areia); color: var(--terracota-escuro); }
+.numero-valor { color: var(--oliva); letter-spacing: -.01em; }
+.numero small { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--linha); }
+.numero-texto { margin-bottom: 14px; }
+/* Atendimento e credenciais: ícones com o mesmo acabamento dos cartões de Em números */
+.credenciais li { border-radius: 18px; }
+
+/* 3) Alinhamentos
+   a) Cartão escuro "Reconheceu algum sinal?": o botão ocupa a largura do cartão, alinhado às duas margens do texto */
+.sinal-chamada .botao { align-self: stretch; }
+/* b) Chamada final no computador: foto e texto formam um conjunto centralizado (antes o texto ficava preso à esquerda
+      e sobrava espaço vazio à direita) */
+@media (min-width: 768px) {
+    .chamada-grade { grid-template-columns: auto minmax(0, 560px); justify-content: center; gap: clamp(56px, 7vw, 96px); max-width: none; }
+}
+
+/* 4) Celular: ícone de Em números um pouco menor, para caber nas duas colunas */
+@media (max-width: 599px) {
+    .numero svg { width: 18px; height: 18px; padding: 9px; margin-bottom: 6px; }
+    .numero-texto { margin-bottom: 10px; }
+    .numero small { padding-top: 8px; }
+}
