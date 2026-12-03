@@ -949,3 +949,17 @@ body.lead-aberto { overflow: hidden; }
     .numero-texto { margin-bottom: 10px; }
     .numero small { padding-top: 8px; }
 }
+
+/* Rodapé no celular e no tablet em pé (até 767 px): tudo centralizado, do logotipo aos marcadores de pendência.
+   No computador (a partir de 768 px) continua em três colunas, alinhado à esquerda. */
+@media (max-width: 767px) {
+    .rodape-grade { justify-items: center; text-align: center; gap: 30px; }
+    .rodape-grade > div { display: flex; flex-direction: column; align-items: center; width: 100%; }
+    .rodape-logo { margin-inline: auto; }
+    .rodape-dados { justify-content: center; }
+    /* ícone e texto como uma frase só, centralizada (se o texto quebrar em duas linhas, o ícone não fica solto na borda) */
+    .rodape-link { display: block; text-align: center; }
+    .rodape-link svg { display: inline-block; vertical-align: -3px; margin-right: 10px; }
+    .rodape .pendente { text-align: center; }
+    .rodape p.pendente { margin-inline: auto; }
+}
