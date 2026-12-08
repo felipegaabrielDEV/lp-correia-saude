@@ -211,6 +211,11 @@ html:not(.js) .palavra { opacity: 1; transform: none; }
 .hero-foto { position: relative; isolation: isolate; justify-self: center; width: min(100% - 24px, 460px); margin: 0 0 12px; }
 .hero-moldura { position: relative; border-radius: 240px 240px var(--raio-grande) var(--raio-grande); overflow: hidden; aspect-ratio: 4 / 5; box-shadow: var(--sombra); background: var(--areia); }
 .hero-moldura img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; animation: respirar 9s ease-in-out infinite; }
+/* Foto do topo com fundo transparente (recorte pedido pela Júlia): o arco fica sem fundo próprio, a página aparece atrás dela,
+   e a base da foto se dissolve para não ficar um corte seco na altura do quadril. Para voltar ao fundo cinza, restaure o arquivo antigo. */
+.hero-moldura { background: transparent; box-shadow: none; overflow: visible; }
+.hero-moldura::after { display: none; }
+.hero-moldura img { -webkit-mask-image: linear-gradient(#000 82%, transparent 99%); mask-image: linear-gradient(#000 82%, transparent 99%); filter: drop-shadow(0 18px 26px rgba(62, 67, 27, .18)); }
 .hero-moldura::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); pointer-events: none; }
 @keyframes respirar { 50% { transform: scale(1.035); } }
 /* O "C" de elos da marca, grande e suave, atrás da foto */
