@@ -220,6 +220,53 @@
         });
     }
 
+    /* ---------- Carrossel da equipe (celular e tablet) ----------
+       A lista .equipe já rola na horizontal por CSS; aqui só entram as setas e os pontos. No desktop o CSS esconde tudo. */
+    const trilho = document.querySelector(".equipe");
+    if (trilho) {
+        const fichas = [...trilho.querySelectorAll(".membro")];
+        const nav = document.createElement("div");
+        nav.className = "equipe-nav";
+        const botao = (rotulo, texto) => { const b = document.createElement("button"); b.type = "button"; b.className = "equipe-seta"; b.setAttribute("aria-label", rotulo); b.textContent = texto; return b; };
+        const anterior = botao("Ver fisioterapeuta anterior", "←");
+        const proximo = botao("Ver próxima fisioterapeuta", "→");
+        const pontos = document.createElement("div");
+        pontos.className = "equipe-pontos";
+        const bolinhas = fichas.map((f, i) => {
+            const p = document.createElement("button");
+            p.type = "button"; p.className = "equipe-ponto";
+            p.setAttribute("aria-label", "Ir para " + (f.dataset.nome || "ficha " + (i + 1)));
+            p.addEventListener("click", () => irPara(i));
+            pontos.appendChild(p);
+            return p;
+        });
+        nav.append(anterior, pontos, proximo);
+        trilho.insertAdjacentElement("afterend", nav);
+        const suave = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+        const atual = () => {
+            const ref = trilho.scrollLeft + parseFloat(getComputedStyle(trilho).paddingLeft);
+            let melhor = 0, menor = Infinity;
+            fichas.forEach((f, i) => { const d = Math.abs(f.offsetLeft - trilho.offsetLeft - ref); if (d < menor) { menor = d; melhor = i; } });
+            return trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 4 ? fichas.length - 1 : melhor;
+        };
+        function irPara(i) {
+            i = Math.max(0, Math.min(fichas.length - 1, i));
+            trilho.scrollTo({ left: fichas[i].offsetLeft - trilho.offsetLeft - parseFloat(getComputedStyle(trilho).paddingLeft), behavior: suave() });
+        }
+        const atualizar = () => {
+            const i = atual();
+            bolinhas.forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+            anterior.disabled = trilho.scrollLeft <= 4;
+            proximo.disabled = trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 4;
+        };
+        anterior.addEventListener("click", () => irPara(atual() - 1));
+        proximo.addEventListener("click", () => irPara(atual() + 1));
+        trilho.addEventListener("scroll", () => requestAnimationFrame(atualizar), { passive: true });
+        window.addEventListener("resize", atualizar);
+        nav.classList.add("pronto");
+        atualizar();
+    }
+
     const ano = document.querySelector("[data-ano]");
     if (ano) ano.textContent = new Date().getFullYear();
 })();

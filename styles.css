@@ -512,21 +512,33 @@ html:not(.js) .palavra { opacity: 1; transform: none; }
 .equipe-cabeca p:not(.marcador) { color: var(--texto-2); }
 .equipe-cabeca .marcador { margin-inline: auto; }
 .equipe-titulo { font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
-.equipe { position: relative; isolation: isolate; list-style: none; margin: 0 0 40px; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
-/* No celular e no tablet, a ficha da fundadora ocupa a linha inteira; as outras ficam lado a lado */
-@media (max-width: 1023px) { .membro:first-child { grid-column: 1 / -1; } }
-/* Equipe com 6 fichas: no celular, 2 por linha (a última, sozinha, fica centralizada); no tablet, 3 por linha e as duas últimas centralizadas. */
-@media (max-width: 599px) { .equipe { grid-template-columns: repeat(2, 1fr); } .membro:last-child:nth-child(even) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); } }
-@media (min-width: 600px) and (max-width: 1023px) { .equipe { grid-template-columns: repeat(6, 1fr); } .membro { grid-column: span 2; } .membro:first-child { grid-column: 1 / -1; } .membro:nth-child(5) { grid-column: 2 / span 2; } .membro:nth-child(6) { grid-column: 4 / span 2; } }
-.membro { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 26px 18px 22px; background: var(--creme-claro); border: 1px solid var(--linha); border-radius: var(--raio); transition: transform .4s var(--ease), box-shadow .4s var(--ease), opacity .8s var(--ease); }
-.membro-foto { width: 104px; height: 104px; margin-bottom: 14px; border-radius: 50%; object-fit: cover; border: 3px solid var(--creme); box-shadow: 0 0 0 1px var(--terracota), var(--sombra-leve); }
+.equipe { position: relative; isolation: isolate; list-style: none; margin: 0 0 40px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+/* Equipe: no desktop (>=1024px) as 6 fichas cabem numa linha; no celular e no tablet viram um carrossel horizontal
+   com encaixe (scroll-snap), setas e pontos criados pelo script.js. Sem JavaScript, continua rolando com o dedo. */
+@media (max-width: 1023px) {
+    .equipe { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)) 12px; padding: 10px var(--gutter) 22px; }
+    .equipe::-webkit-scrollbar { display: none; }
+    .membro { flex: 0 0 clamp(204px, 60vw, 236px); scroll-snap-align: start; }
+}
+.equipe-nav { display: none; align-items: center; justify-content: center; gap: 14px; margin: 0 0 30px; }
+@media (max-width: 1023px) { .equipe-nav.pronto { display: flex; } }
+.equipe-seta { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--terracota); background: var(--creme-claro); color: var(--terracota-escuro); font-size: 1.1rem; line-height: 1; cursor: pointer; transition: background .3s var(--ease), color .3s var(--ease), opacity .3s var(--ease); }
+.equipe-seta:disabled { opacity: .35; cursor: default; }
+.equipe-seta:focus-visible { outline: 3px solid var(--terracota); outline-offset: 2px; }
+@media (hover: hover) { .equipe-seta:not(:disabled):hover { background: var(--terracota); color: var(--creme-claro); } }
+.equipe-pontos { display: flex; gap: 8px; }
+.equipe-ponto { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: var(--salvia); opacity: .4; transition: opacity .3s var(--ease), width .3s var(--ease), background .3s var(--ease); cursor: pointer; }
+.equipe-ponto[aria-current="true"] { width: 22px; border-radius: 8px; background: var(--terracota); opacity: 1; }
+.membro { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 22px 14px 18px; background: var(--creme-claro); border: 1px solid var(--linha); border-radius: var(--raio); transition: transform .4s var(--ease), box-shadow .4s var(--ease), opacity .8s var(--ease); }
+.membro-foto { width: 92px; height: 92px; margin-bottom: 12px; transition: transform .5s var(--ease), box-shadow .5s var(--ease); border-radius: 50%; object-fit: cover; border: 3px solid var(--creme); box-shadow: 0 0 0 1px var(--terracota), var(--sombra-leve); }
 .membro-sem-foto { display: block; background: url("assets/marca/simbolo-salvia.webp") center / 46% no-repeat, var(--areia); }
-.membro h4 { margin-bottom: .2em; font-size: 1.25rem; }
+.membro h4 { margin-bottom: .2em; font-size: 1.18rem; line-height: 1.2; }
 .membro p { margin: 0; font-size: .82rem; color: var(--texto-2); }
 .membro-cargo { font-weight: 500; color: var(--terracota-escuro) !important; }
 .membro-areas { margin-top: 10px !important; }
 .membro-vago { background: transparent; border-style: dashed; border-color: var(--salvia); }
-@media (hover: hover) { .membro.visivel:hover { transform: translateY(-5px); box-shadow: var(--sombra); } }
+@media (hover: hover) { .membro.visivel:hover { transform: translateY(-4px); box-shadow: var(--sombra); border-color: var(--terracota); } .membro.visivel:hover .membro-foto { transform: scale(1.06); box-shadow: 0 0 0 1px var(--terracota), 0 8px 18px rgba(62, 67, 27, .18); } }
+@media (prefers-reduced-motion: reduce) { .membro, .membro-foto { transition: none; } .membro.visivel:hover, .membro.visivel:hover .membro-foto { transform: none; } .equipe { scroll-behavior: auto; } }
 
 /* ---------- O que nos liga ---------- */
 .valores { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
