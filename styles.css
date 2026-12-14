@@ -508,43 +508,10 @@ html:not(.js) .palavra { opacity: 1; transform: none; }
 @media (hover: hover) { .credenciais li:hover { transform: translateY(-3px); box-shadow: var(--sombra-leve); } }
 
 /* Equipe: as fichas ficam ligadas por um fio, como elos de uma corrente */
-.equipe-cabeca { max-width: 680px; margin: 0 auto 36px; text-align: center; }
+.equipe-cabeca { max-width: 680px; margin: 0 auto clamp(36px, 5vw, 56px); text-align: center; }
 .equipe-cabeca p:not(.marcador) { color: var(--texto-2); }
 .equipe-cabeca .marcador { margin-inline: auto; }
 .equipe-titulo { font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
-.equipe { position: relative; isolation: isolate; list-style: none; margin: 0 0 40px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
-/* Equipe: no desktop (>=1024px) as 6 fichas cabem numa linha; no celular e no tablet viram um carrossel horizontal
-   com encaixe (scroll-snap), setas e pontos criados pelo script.js. Sem JavaScript, continua rolando com o dedo. */
-@media (max-width: 1023px) {
-    .equipe { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)) 12px; padding: 18px var(--gutter) 22px; }
-    .equipe::-webkit-scrollbar { display: none; }
-    .membro { flex: 0 0 clamp(216px, 64vw, 244px); scroll-snap-align: start; }
-}
-.equipe-nav { display: none; align-items: center; justify-content: center; gap: 14px; margin: 0 0 30px; }
-@media (max-width: 1023px) { .equipe-nav.pronto { display: flex; } }
-.equipe-seta { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--terracota); background: var(--creme-claro); color: var(--terracota-escuro); font-size: 1.1rem; line-height: 1; cursor: pointer; transition: background .3s var(--ease), color .3s var(--ease), opacity .3s var(--ease); }
-.equipe-seta:disabled { opacity: .35; cursor: default; }
-.equipe-seta:focus-visible { outline: 3px solid var(--terracota); outline-offset: 2px; }
-@media (hover: hover) { .equipe-seta:not(:disabled):hover { background: var(--terracota); color: var(--creme-claro); } }
-.equipe-pontos { display: flex; gap: 8px; }
-.equipe-ponto { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: var(--salvia); opacity: .4; transition: opacity .3s var(--ease), width .3s var(--ease), background .3s var(--ease); cursor: pointer; }
-.equipe-ponto[aria-current="true"] { width: 22px; border-radius: 8px; background: var(--terracota); opacity: 1; }
-.membro { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 22px 14px 18px; background: var(--creme-claro); border: 1px solid var(--linha); border-radius: var(--raio); transition: transform .4s var(--ease), box-shadow .4s var(--ease), opacity .8s var(--ease); }
-.membro-foto { width: 128px; height: 128px; margin-bottom: 14px; transition: transform .5s var(--ease), box-shadow .5s var(--ease); border-radius: 50%; object-fit: cover; border: 3px solid var(--creme); box-shadow: 0 0 0 1px var(--terracota), var(--sombra-leve); }
-.membro-sem-foto { display: block; background: url("assets/marca/simbolo-salvia.webp") center / 46% no-repeat, var(--areia); }
-.membro h4 { margin-bottom: .2em; font-size: 1.18rem; line-height: 1.2; }
-.membro p { margin: 0; font-size: .82rem; color: var(--texto-2); }
-.membro-cargo { font-weight: 500; color: var(--terracota-escuro) !important; }
-.membro-areas { margin-top: 10px !important; }
-.membro-vago { background: transparent; border-style: dashed; border-color: var(--salvia); }
-@media (hover: hover) { .membro.visivel:hover { transform: translateY(-4px); box-shadow: var(--sombra); border-color: var(--terracota); } .membro.visivel:hover .membro-foto { transform: scale(1.06); box-shadow: 0 0 0 1px var(--terracota), 0 8px 18px rgba(62, 67, 27, .18); } }
-@media (prefers-reduced-motion: reduce) { .membro, .membro-foto { transition: none; } .membro.visivel:hover, .membro.visivel:hover .membro-foto { transform: none; } .equipe { scroll-behavior: auto; } }
-/* Fotos maiores (pedido de 16/12): 128 px no carrossel, 112 px no desktop estreito e 136 px a partir de 1280 px. */
-@media (min-width: 1024px) { .membro-foto { width: 112px; height: 112px; } .equipe::before { top: 78px; } }
-@media (min-width: 1280px) { .membro-foto { width: 136px; height: 136px; } .equipe::before { top: 90px; } }
-/* Destaque da fundadora: contorno terracota e selo "Fundadora" saindo pelo topo do cartão */
-.membro:first-child, .membro:first-child:not(.membro-vago) { border: 1.5px solid var(--terracota); }
-.membro:first-child::before { content: "Fundadora"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); padding: 3px 14px; border-radius: 999px; background: var(--terracota); color: var(--creme-claro); font-size: .72rem; font-weight: 500; letter-spacing: .04em; line-height: 1.5; white-space: nowrap; }
 
 /* ---------- O que nos liga ---------- */
 .valores { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
@@ -664,8 +631,6 @@ a.rodape-link:hover { color: var(--creme); text-decoration: underline; }
     .como-texto { position: sticky; top: calc(var(--header-h) + 40px); }
     .cuidados { grid-template-columns: repeat(4, 1fr); }
     .sobre-grade { grid-template-columns: .85fr 1.15fr; gap: 84px; }
-    .equipe { grid-template-columns: repeat(6, 1fr); }
-    .equipe::before { content: ""; position: absolute; z-index: -1; left: 8%; right: 8%; top: 78px; height: 2px; background: repeating-linear-gradient(90deg, var(--terracota) 0 10px, transparent 10px 18px); opacity: .45; }
     .valores { grid-template-columns: repeat(4, 1fr); }
     .valor { min-height: 300px; }
     .info-cartoes { grid-template-columns: repeat(3, 1fr); }
@@ -991,4 +956,77 @@ body.lead-aberto { overflow: hidden; }
     .rodape-link svg { display: inline-block; vertical-align: -3px; margin-right: 10px; }
     .rodape .pendente { text-align: center; }
     .rodape p.pendente { margin-inline: auto; }
+}
+
+/* =====================================================================
+   EQUIPE: fichas (revisão de acabamento, 16/12/2026)
+   Ordem visual da ficha: retrato > nome > cargo (sobrescrito) > áreas de atuação > registro (rodapé da ficha).
+   O HTML continua na ordem nome, cargo, CREFITO, áreas; o grid reposiciona sem mexer no conteúdo.
+   No desktop largo (>=1280px) as 6 fichas ficam numa linha e usam subgrid: nome, cargo, áreas e registro
+   ficam na mesma altura em todas, mesmo com textos de tamanhos diferentes.
+   Abaixo de 1280px vira carrossel (setas e trilha de progresso criadas pelo script.js).
+   Destaque da fundadora: anel duplo na foto e filete terracota no topo (o mesmo filete aparece nas outras no hover).
+   ===================================================================== */
+.equipe { --foto: 116px; list-style: none; margin: 0 0 clamp(36px, 5vw, 56px); padding: 0; }
+
+.membro { position: relative; display: grid; grid-template-rows: auto auto auto 1fr auto; justify-items: center; align-content: start; text-align: center; padding: 28px 18px 0; background: var(--cartao-fundo); border: 1px solid var(--cartao-borda); border-radius: var(--raio); box-shadow: var(--cartao-sombra); transition: transform .6s var(--ease), box-shadow .6s var(--ease), opacity .8s var(--ease), border-color .6s var(--ease); }
+/* filete do topo: fixo na fundadora, aparece nas demais ao passar o mouse */
+.membro::before { content: ""; position: absolute; top: -1px; left: 50%; width: 56px; height: 2px; border-radius: 0 0 2px 2px; background: var(--terracota); transform: translateX(-50%) scaleX(0); transition: transform .6s var(--ease); }
+
+.membro-foto { grid-row: 1; width: var(--foto); height: auto; aspect-ratio: 1; margin: 0 0 20px; border: 0; border-radius: 50%; object-fit: cover; background: var(--areia);
+    box-shadow: 0 0 0 5px var(--cartao-fundo), 0 0 0 6px rgba(167, 111, 78, .5), 0 16px 30px -16px rgba(44, 48, 18, .45);
+    transition: box-shadow .6s var(--ease), transform .6s var(--ease); }
+.membro h4 { grid-row: 2; align-self: end; margin: 0 0 6px; font-size: 1.2rem; line-height: 1.2; color: var(--texto); }
+.membro p { margin: 0; }
+/* cargo como sobrescrito: caixa-alta pequena e espaçada, separado das áreas por um traço curto */
+.membro-cargo { grid-row: 3; font: 500 .66rem/1.55 var(--fonte-texto); letter-spacing: .14em; text-transform: uppercase; color: var(--terracota-escuro); text-wrap: balance; }
+.membro-cargo::after { content: ""; display: block; width: 22px; height: 1px; margin: 14px auto 14px; background: rgba(167, 111, 78, .55); }
+.membro-areas { grid-row: 4; max-width: 24ch; padding-bottom: 22px; font-size: .84rem; line-height: 1.6; color: var(--texto-2); text-wrap: pretty; }
+/* registro no rodapé da ficha, como uma credencial: linha fina, fundo areia suave, números tabulares */
+.membro-crefito { grid-row: 5; align-self: stretch; justify-self: stretch; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; column-gap: .45em; margin: 0 -18px !important; padding: 12px 12px 13px; border-top: 1px solid rgba(167, 111, 78, .16); border-radius: 0 0 calc(var(--raio) - 1px) calc(var(--raio) - 1px); background: rgba(234, 226, 204, .38); font: 500 .7rem/1.5 var(--fonte-texto); letter-spacing: .08em; color: var(--texto-2); font-variant-numeric: tabular-nums; }
+.membro-crefito .pendente { letter-spacing: .02em; }
+
+/* fundadora: contorno um tom mais quente, filete fixo e anel duplo na foto */
+.membro:first-child, .membro:first-child:not(.membro-vago) { border-color: rgba(167, 111, 78, .5); }
+.membro:first-child::before { transform: translateX(-50%) scaleX(1); }
+.membro:first-child .membro-foto { box-shadow: 0 0 0 5px var(--cartao-fundo), 0 0 0 6px var(--terracota), 0 0 0 10px var(--cartao-fundo), 0 0 0 11px rgba(167, 111, 78, .3), 0 16px 30px -16px rgba(44, 48, 18, .45); }
+
+/* hover: elevação curta com sombra longa e difusa; o anel da foto fica mais nítido; nada de escala no cartão */
+@media (hover: hover) {
+    .membro.visivel:hover { transform: translateY(-6px); border-color: rgba(167, 111, 78, .55); box-shadow: 0 2px 4px rgba(44, 48, 18, .04), 0 30px 50px -28px rgba(44, 48, 18, .5); }
+    .membro.visivel:hover::before { transform: translateX(-50%) scaleX(1); }
+    .membro.visivel:hover .membro-foto { box-shadow: 0 0 0 5px var(--cartao-fundo), 0 0 0 6px var(--terracota), 0 22px 36px -16px rgba(44, 48, 18, .5); }
+    .membro.visivel:first-child:hover .membro-foto { box-shadow: 0 0 0 5px var(--cartao-fundo), 0 0 0 6px var(--terracota), 0 0 0 10px var(--cartao-fundo), 0 0 0 11px rgba(167, 111, 78, .45), 0 22px 36px -16px rgba(44, 48, 18, .5); }
+}
+
+/* carrossel: celular, tablet e desktop estreito */
+@media (max-width: 1279px) {
+    .equipe { --foto: 112px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 16px var(--gutter) 30px; }
+    .equipe::-webkit-scrollbar { display: none; }
+    .membro { flex: 0 0 clamp(232px, 70vw, 256px); scroll-snap-align: start; }
+}
+/* desktop largo: 6 fichas numa linha, alinhadas por subgrid */
+@media (min-width: 1280px) {
+    .equipe { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr auto; column-gap: 18px; row-gap: 0; }
+    .membro { grid-row: span 5; }
+    @supports (grid-template-rows: subgrid) { .membro { grid-template-rows: subgrid; row-gap: 0; } }
+}
+/* no desktop largo a fileira passa um pouco das margens do conteúdo (até 1260px) para as fichas respirarem */
+@media (min-width: 1280px) { .equipe { margin-inline: calc((100% - min(100vw - 2 * var(--gutter) - 20px, 1260px)) / 2); } }
+@media (min-width: 1380px) { .equipe { --foto: 124px; } }
+
+/* controles do carrossel: duas setas finas e uma trilha de progresso no lugar dos pontos */
+.equipe-nav { display: none; align-items: center; justify-content: center; gap: 18px; margin: 0 0 clamp(32px, 5vw, 44px); }
+@media (max-width: 1279px) { .equipe-nav.pronto { display: flex; } }
+.equipe-seta { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid rgba(62, 67, 27, .22); background: transparent; color: var(--oliva); cursor: pointer; transition: border-color .4s var(--ease), color .4s var(--ease), background-color .4s var(--ease), opacity .4s var(--ease); }
+.equipe-seta svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.equipe-seta:disabled { opacity: .3; cursor: default; }
+.equipe-seta:focus-visible { outline: 3px solid var(--terracota-escuro); outline-offset: 2px; }
+@media (hover: hover) { .equipe-seta:not(:disabled):hover { border-color: var(--terracota); color: var(--terracota-escuro); background: var(--cartao-fundo); } }
+.equipe-trilha { position: relative; width: 112px; height: 2px; border-radius: 2px; background: rgba(62, 67, 27, .14); overflow: hidden; }
+.equipe-trilha span { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 2px; background: var(--terracota); }
+
+@media (prefers-reduced-motion: reduce) {
+    .membro, .membro::before, .membro-foto, .equipe-seta { transition: none; }
+    .membro.visivel:hover { transform: none; }
 }

@@ -220,47 +220,53 @@
         });
     }
 
-    /* ---------- Carrossel da equipe (celular e tablet) ----------
-       A lista .equipe já rola na horizontal por CSS; aqui só entram as setas e os pontos. No desktop o CSS esconde tudo. */
+    /* ---------- Carrossel da equipe (abaixo de 1280px) ----------
+       A lista .equipe já rola na horizontal por CSS; aqui entram as duas setas e a trilha de progresso.
+       Acima de 1280px o CSS esconde os controles e mostra as 6 fichas lado a lado. */
     const trilho = document.querySelector(".equipe");
     if (trilho) {
         const fichas = [...trilho.querySelectorAll(".membro")];
         const nav = document.createElement("div");
         nav.className = "equipe-nav";
-        const botao = (rotulo, texto) => { const b = document.createElement("button"); b.type = "button"; b.className = "equipe-seta"; b.setAttribute("aria-label", rotulo); b.textContent = texto; return b; };
-        const anterior = botao("Ver fisioterapeuta anterior", "←");
-        const proximo = botao("Ver próxima fisioterapeuta", "→");
-        const pontos = document.createElement("div");
-        pontos.className = "equipe-pontos";
-        const bolinhas = fichas.map((f, i) => {
-            const p = document.createElement("button");
-            p.type = "button"; p.className = "equipe-ponto";
-            p.setAttribute("aria-label", "Ir para " + (f.dataset.nome || "ficha " + (i + 1)));
-            p.addEventListener("click", () => irPara(i));
-            pontos.appendChild(p);
-            return p;
-        });
-        nav.append(anterior, pontos, proximo);
+        const seta = (rotulo, caminho) => {
+            const b = document.createElement("button");
+            b.type = "button"; b.className = "equipe-seta"; b.setAttribute("aria-label", rotulo);
+            b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + caminho + '"/></svg>';
+            return b;
+        };
+        const anterior = seta("Ver fisioterapeuta anterior", "M15 5l-7 7 7 7");
+        const proximo = seta("Ver próxima fisioterapeuta", "M9 5l7 7-7 7");
+        const trilha = document.createElement("div");
+        trilha.className = "equipe-trilha"; trilha.setAttribute("aria-hidden", "true");
+        const marca = document.createElement("span");
+        trilha.appendChild(marca);
+        nav.append(anterior, trilha, proximo);
         trilho.insertAdjacentElement("afterend", nav);
+        const recuo = () => parseFloat(getComputedStyle(trilho).paddingLeft) || 0;
         const suave = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
-        const atual = () => {
-            const ref = trilho.scrollLeft + parseFloat(getComputedStyle(trilho).paddingLeft);
-            let melhor = 0, menor = Infinity;
-            fichas.forEach((f, i) => { const d = Math.abs(f.offsetLeft - trilho.offsetLeft - ref); if (d < menor) { menor = d; melhor = i; } });
-            return trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 4 ? fichas.length - 1 : melhor;
+        /* a próxima é a primeira ficha que começa depois da borda esquerda; a anterior, a última que começa antes */
+        const vizinha = dir => {
+            const base = trilho.getBoundingClientRect().left + recuo();
+            const lados = fichas.map(f => f.getBoundingClientRect().left - base);
+            if (dir > 0) { const k = lados.findIndex(x => x > 4); return k < 0 ? fichas.length - 1 : k; }
+            let k = 0; lados.forEach((x, n) => { if (x < -4) k = n; }); return k;
         };
-        function irPara(i) {
+        const irPara = i => {
             i = Math.max(0, Math.min(fichas.length - 1, i));
-            trilho.scrollTo({ left: fichas[i].offsetLeft - trilho.offsetLeft - parseFloat(getComputedStyle(trilho).paddingLeft), behavior: suave() });
-        }
-        const atualizar = () => {
-            const i = atual();
-            bolinhas.forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
-            anterior.disabled = trilho.scrollLeft <= 4;
-            proximo.disabled = trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 4;
+            const desloca = fichas[i].getBoundingClientRect().left - trilho.getBoundingClientRect().left - recuo();
+            trilho.scrollTo({ left: trilho.scrollLeft + desloca, behavior: suave() });
         };
-        anterior.addEventListener("click", () => irPara(atual() - 1));
-        proximo.addEventListener("click", () => irPara(atual() + 1));
+        const atualizar = () => {
+            const max = trilho.scrollWidth - trilho.clientWidth;
+            const fatia = Math.min(100, (trilho.clientWidth / trilho.scrollWidth) * 100);
+            const pos = max > 0 ? trilho.scrollLeft / max : 0;
+            marca.style.width = fatia + "%";
+            marca.style.left = (pos * (100 - fatia)) + "%";
+            anterior.disabled = trilho.scrollLeft <= 4;
+            proximo.disabled = trilho.scrollLeft >= max - 4;
+        };
+        anterior.addEventListener("click", () => irPara(vizinha(-1)));
+        proximo.addEventListener("click", () => irPara(vizinha(1)));
         trilho.addEventListener("scroll", () => requestAnimationFrame(atualizar), { passive: true });
         window.addEventListener("resize", atualizar);
         nav.classList.add("pronto");
