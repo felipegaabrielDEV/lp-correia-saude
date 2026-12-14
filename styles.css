@@ -515,6 +515,9 @@ html:not(.js) .palavra { opacity: 1; transform: none; }
 .equipe { position: relative; isolation: isolate; list-style: none; margin: 0 0 40px; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
 /* No celular e no tablet, a ficha da fundadora ocupa a linha inteira; as outras ficam lado a lado */
 @media (max-width: 1023px) { .membro:first-child { grid-column: 1 / -1; } }
+/* Equipe com 6 fichas: no celular, 2 por linha (a última, sozinha, fica centralizada); no tablet, 3 por linha e as duas últimas centralizadas. */
+@media (max-width: 599px) { .equipe { grid-template-columns: repeat(2, 1fr); } .membro:last-child:nth-child(even) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); } }
+@media (min-width: 600px) and (max-width: 1023px) { .equipe { grid-template-columns: repeat(6, 1fr); } .membro { grid-column: span 2; } .membro:first-child { grid-column: 1 / -1; } .membro:nth-child(5) { grid-column: 2 / span 2; } .membro:nth-child(6) { grid-column: 4 / span 2; } }
 .membro { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 26px 18px 22px; background: var(--creme-claro); border: 1px solid var(--linha); border-radius: var(--raio); transition: transform .4s var(--ease), box-shadow .4s var(--ease), opacity .8s var(--ease); }
 .membro-foto { width: 104px; height: 104px; margin-bottom: 14px; border-radius: 50%; object-fit: cover; border: 3px solid var(--creme); box-shadow: 0 0 0 1px var(--terracota), var(--sombra-leve); }
 .membro-sem-foto { display: block; background: url("assets/marca/simbolo-salvia.webp") center / 46% no-repeat, var(--areia); }
@@ -643,7 +646,7 @@ a.rodape-link:hover { color: var(--creme); text-decoration: underline; }
     .como-texto { position: sticky; top: calc(var(--header-h) + 40px); }
     .cuidados { grid-template-columns: repeat(4, 1fr); }
     .sobre-grade { grid-template-columns: .85fr 1.15fr; gap: 84px; }
-    .equipe { grid-template-columns: repeat(5, 1fr); }
+    .equipe { grid-template-columns: repeat(6, 1fr); }
     .equipe::before { content: ""; position: absolute; z-index: -1; left: 8%; right: 8%; top: 78px; height: 2px; background: repeating-linear-gradient(90deg, var(--terracota) 0 10px, transparent 10px 18px); opacity: .45; }
     .valores { grid-template-columns: repeat(4, 1fr); }
     .valor { min-height: 300px; }
