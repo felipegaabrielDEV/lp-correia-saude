@@ -1030,3 +1030,73 @@ body.lead-aberto { overflow: hidden; }
     .membro, .membro::before, .membro-foto, .equipe-seta { transition: none; }
     .membro.visivel:hover { transform: none; }
 }
+
+/* =====================================================================
+   FORMULÁRIO: versão com boas-vindas e seis perguntas (sugestão da Júlia, 16/12/2026)
+   Boas-vindas (avatar + apresentação) > faixa "Vamos começar?" > perguntas numeradas > botão > nota de privacidade.
+   ===================================================================== */
+@media (min-width: 601px) { .lead-janela { max-width: 580px; padding: 30px 30px 24px; } }
+.lead-janela h2 { font-size: clamp(1.75rem, 6vw, 2.3rem); }
+
+.lead-boasvindas { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; margin-top: 20px; }
+.lead-avatar { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F7F1E3, var(--areia) 70%); box-shadow: 0 0 0 4px var(--creme-claro), 0 0 0 5px rgba(167, 111, 78, .55), 0 14px 26px -16px rgba(44, 48, 18, .45); }
+.lead-avatar img { width: 52%; height: auto; }
+.lead-apresenta { min-width: 0; }
+.lead-quem { display: grid; gap: 2px; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(167, 111, 78, .45); }
+.lead-quem strong { font-size: 1rem; font-weight: 600; color: var(--texto); }
+.lead-quem span { font-size: .84rem; font-style: italic; color: var(--texto-2); }
+.lead-prazer { margin: 0 0 4px; font-size: .98rem; font-weight: 600; color: var(--oliva); }
+.lead-apresenta .lead-intro { margin: 0; font-size: .9rem; }
+.lead-apresenta .marcador { margin: 10px 0 0; }
+
+.lead-comecar { display: flex; align-items: center; gap: 16px; margin-top: 22px; padding: 14px 18px; border-radius: 18px; background: var(--areia); }
+.lead-comecar svg { flex: none; width: 38px; height: 38px; padding-right: 16px; box-sizing: content-box; border-right: 1px solid rgba(167, 111, 78, .5); color: var(--terracota); }
+.lead-comecar p { display: grid; gap: 2px; margin: 0; }
+.lead-comecar strong { font-size: 1rem; font-weight: 600; color: var(--texto); }
+.lead-comecar span { font-size: .86rem; font-style: italic; line-height: 1.45; color: var(--texto-2); }
+
+.lead-form { gap: 20px; }
+.lead-campo > label, .lead-campo legend { font-size: .95rem; font-weight: 600; color: var(--texto); }
+.lead-num { color: var(--oliva); }
+.lead-obrig { color: var(--terracota-escuro); font-weight: 600; }
+.lead-dica { display: block; margin-top: 2px; font-size: .8rem; font-weight: 400; font-style: italic; color: var(--texto-2); }
+
+.lead-escolhas { gap: 10px; }
+.lead-escolha { flex: 1 1 auto; }
+.lead-escolha span { width: 100%; justify-content: center; text-align: center; }
+
+/* necessidade: caixas de marcar em duas colunas */
+.lead-marcas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 18px; }
+.lead-marca { position: relative; cursor: pointer; }
+.lead-marca input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.lead-marca span { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: .95rem; color: var(--texto); }
+.lead-marca span::before { content: ""; flex: none; width: 22px; height: 22px; border: 1.5px solid rgba(62, 67, 27, .5); border-radius: 6px; background: var(--branco) center / 14px no-repeat; transition: background-color .2s, border-color .2s; }
+.lead-marca input:checked + span::before { border-color: var(--oliva); background-color: var(--oliva); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F5EEDD' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.lead-marca input:focus-visible + span::before { outline: 3px solid var(--terracota-escuro); outline-offset: 2px; }
+@media (hover: hover) { .lead-marca:hover span::before { border-color: var(--oliva); } }
+.lead-campo.invalido .lead-marca span::before { border-color: #B3261E; }
+
+/* cidade e bairro; responsável e WhatsApp: lado a lado, com ícone dentro do campo */
+.lead-dupla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.lead-icone { position: relative; display: grid; gap: 6px; min-width: 0; }
+.lead-icone svg { position: absolute; left: 16px; top: 18px; width: 18px; height: 18px; color: var(--oliva); pointer-events: none; }
+.lead-campo .lead-icone input { padding-left: 46px; }
+
+.lead-nota { display: flex; align-items: flex-start; justify-content: center; gap: 10px; text-align: left; }
+.lead-nota svg { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--oliva); }
+.lead-nota span { font-style: italic; }
+.lead-nota a { font-style: normal; }
+
+@media (max-width: 479px) {
+    .lead-janela { padding-left: 18px; padding-right: 18px; }
+    .lead-boasvindas { gap: 14px; }
+    .lead-avatar { width: 64px; height: 64px; }
+    .lead-marcas { gap: 0 12px; }
+    .lead-marca span { gap: 10px; font-size: .9rem; line-height: 1.3; }
+    /* contato empilhado (o placeholder "Nome do responsável" não cabe em meia largura) */
+    .lead-dupla-contato { grid-template-columns: 1fr; }
+    .lead-comecar { padding: 12px 14px; gap: 12px; }
+    .lead-comecar svg { width: 30px; height: 30px; padding-right: 12px; }
+}
+/* telas muito estreitas: tudo em uma coluna */
+@media (max-width: 359px) { .lead-marcas, .lead-dupla { grid-template-columns: 1fr; } }

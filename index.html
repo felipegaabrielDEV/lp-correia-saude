@@ -64,7 +64,7 @@
     <!-- Fontes equivalentes, até chegarem os nomes e arquivos das fontes da marca (PENDENTE). -->
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="assets/fundadora/julia-topo-960.webp" imagesrcset="assets/fundadora/julia-topo-560.webp 560w, assets/fundadora/julia-topo-960.webp 960w" imagesizes="(min-width: 1024px) 460px, 86vw">
-    <link rel="stylesheet" href="styles.css?v=20261216-4">
+    <link rel="stylesheet" href="styles.css?v=20261216-6">
 </head>
 <body>
 <!-- GTM (noscript): PENDENTE o ID do gestor de tráfego. Quando existir, troque por:
@@ -689,7 +689,9 @@
 <!-- FORMULÁRIO ANTES DO WHATSAPP (lead-form.js)
      Todo botão com data-wa abre esta janela. Depois do envio, o WhatsApp abre com a mensagem do botão + as respostas,
      e a janela mostra a confirmação. Sem JavaScript, os botões vão direto ao WhatsApp (href montado em script.js).
-     Só três perguntas, nenhuma sobre sintoma ou queixa (dado de saúde fica na conversa com a equipe).
+     Estrutura sugerida pela Júlia (16/12/2026): boas-vindas, seis perguntas numeradas e o botão do WhatsApp.
+     A "principal necessidade" é dado de saúde: vai SÓ na mensagem do WhatsApp (conversa direta com a equipe),
+     nunca para o dataLayer, o Analytics ou as plataformas de anúncio. O site não guarda nenhuma resposta.
      data-clarity-mask: o Microsoft Clarity não grava nada do que é digitado aqui. -->
 <div class="lead-modal" id="lead-modal" data-clarity-mask="true" hidden>
     <div class="lead-fundo" data-lead-fechar></div>
@@ -698,12 +700,28 @@
 
         <div class="lead-passo" id="lead-passo">
             <span class="sobretitulo">Correia · Fisioterapia em casa</span>
-            <h2 id="lead-titulo">Agende a avaliação pelo <em>WhatsApp</em></h2>
-            <p class="lead-intro" id="lead-intro">Três respostas rápidas e a conversa abre no WhatsApp com a mensagem pronta.</p>
+            <h2 id="lead-titulo">Olá! Seja <em>bem-vindo(a)</em>!</h2>
+
+            <!-- Boas-vindas. A Júlia sugeriu apresentar quem faz o primeiro atendimento (nome, função e foto).
+                 Só entra com nome e função confirmados e foto com autorização escrita da pessoa; até lá, o símbolo da marca. -->
+            <div class="lead-boasvindas">
+                <span class="lead-avatar" aria-hidden="true"><img src="assets/marca/simbolo-terracota.webp" width="96" height="96" alt=""></span>
+                <div class="lead-apresenta">
+                    <p class="lead-quem"><strong>Equipe Correia</strong><span>Atendimento e relacionamento com pacientes</span></p>
+                    <p class="lead-prazer">Será um prazer ajudar você!</p>
+                    <p class="lead-intro" id="lead-intro">Nossa equipe de atendimento acompanha o seu primeiro contato, entende as necessidades de quem será atendido e ajuda a encontrar a forma de iniciar o atendimento.</p>
+                    <p class="marcador" data-nota="Nome, função e foto (com autorização escrita) de quem faz o primeiro atendimento. Na sugestão da Júlia aparece &quot;Lucas&quot;.">Pendente</p>
+                </div>
+            </div>
+
+            <div class="lead-comecar">
+                <svg aria-hidden="true"><use href="#i-maos"/></svg>
+                <p><strong>Vamos começar?</strong><span>Responda algumas perguntas rápidas para conhecermos melhor o paciente.</span></p>
+            </div>
 
             <form class="lead-form" id="lead-form" novalidate>
                 <fieldset class="lead-campo" id="lead-paciente">
-                    <legend>Quem será atendido?</legend>
+                    <legend><span class="lead-num">1.</span> Quem será atendido? <span class="lead-obrig" aria-hidden="true">*</span></legend>
                     <div class="lead-escolhas">
                         <label class="lead-escolha"><input type="radio" name="paciente" value="proprio"><span>Eu mesmo(a)</span></label>
                         <label class="lead-escolha"><input type="radio" name="paciente" value="pai_mae"><span>Meu pai ou minha mãe</span></label>
@@ -713,19 +731,65 @@
                 </fieldset>
 
                 <div class="lead-campo">
-                    <label for="lead-nome">Como podemos te chamar?</label>
-                    <input id="lead-nome" name="nome" type="text" placeholder="Seu nome" autocomplete="given-name" required>
-                    <p class="lead-erro" id="lead-nome-erro" hidden>Escreva seu nome.</p>
+                    <label for="lead-pnome"><span class="lead-num">2.</span> Qual é o nome completo do paciente? <span class="lead-obrig" aria-hidden="true">*</span></label>
+                    <input id="lead-pnome" name="pnome" type="text" placeholder="Digite o nome completo" autocomplete="off" required>
+                    <p class="lead-erro" id="lead-pnome-erro" hidden>Escreva o nome do paciente.</p>
                 </div>
 
                 <div class="lead-campo">
-                    <label for="lead-whatsapp">Seu WhatsApp com DDD</label>
-                    <input id="lead-whatsapp" name="whatsapp" type="tel" inputmode="numeric" placeholder="(79) 99999-9999" autocomplete="tel-national" maxlength="15" required>
-                    <p class="lead-erro" id="lead-whatsapp-erro" hidden>Confira o número, com DDD.</p>
+                    <label for="lead-idade"><span class="lead-num">3.</span> Qual é a idade do paciente? <span class="lead-obrig" aria-hidden="true">*</span></label>
+                    <input id="lead-idade" name="idade" type="text" inputmode="numeric" placeholder="Ex.: 72 anos" autocomplete="off" maxlength="8" required>
+                    <p class="lead-erro" id="lead-idade-erro" hidden>Escreva a idade em anos.</p>
                 </div>
 
+                <fieldset class="lead-campo" id="lead-necessidade">
+                    <legend><span class="lead-num">4.</span> Qual é a principal necessidade? <span class="lead-obrig" aria-hidden="true">*</span><span class="lead-dica">Você pode selecionar mais de uma opção.</span></legend>
+                    <div class="lead-marcas">
+                        <label class="lead-marca"><input type="checkbox" name="necessidade" value="dores"><span>Dores</span></label>
+                        <label class="lead-marca"><input type="checkbox" name="necessidade" value="caminhar"><span>Dificuldade para caminhar</span></label>
+                        <label class="lead-marca"><input type="checkbox" name="necessidade" value="equilibrio"><span>Falta de equilíbrio</span></label>
+                        <label class="lead-marca"><input type="checkbox" name="necessidade" value="pos_avc"><span>Pós-AVC</span></label>
+                        <label class="lead-marca"><input type="checkbox" name="necessidade" value="parkinson"><span>Parkinson</span></label>
+                        <label class="lead-marca"><input type="checkbox" name="necessidade" value="fratura"><span>Recuperação de fratura</span></label>
+                        <label class="lead-marca"><input type="checkbox" name="necessidade" value="outro"><span>Outro motivo</span></label>
+                    </div>
+                    <p class="lead-erro" id="lead-necessidade-erro" hidden>Marque pelo menos uma opção.</p>
+                </fieldset>
+
+                <fieldset class="lead-campo">
+                    <legend><span class="lead-num">5.</span> Onde o paciente mora? <span class="lead-obrig" aria-hidden="true">*</span></legend>
+                    <div class="lead-dupla">
+                        <div class="lead-icone">
+                            <svg aria-hidden="true"><use href="#i-pin"/></svg>
+                            <input id="lead-cidade" name="cidade" type="text" placeholder="Cidade" aria-label="Cidade" autocomplete="address-level2" required>
+                            <p class="lead-erro" id="lead-cidade-erro" hidden>Escreva a cidade.</p>
+                        </div>
+                        <div class="lead-icone">
+                            <svg aria-hidden="true"><use href="#i-casa"/></svg>
+                            <input id="lead-bairro" name="bairro" type="text" placeholder="Bairro" aria-label="Bairro" autocomplete="address-level3" required>
+                            <p class="lead-erro" id="lead-bairro-erro" hidden>Escreva o bairro.</p>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="lead-campo">
+                    <legend><span class="lead-num">6.</span> Como podemos entrar em contato? <span class="lead-obrig" aria-hidden="true">*</span></legend>
+                    <div class="lead-dupla lead-dupla-contato">
+                        <div class="lead-icone">
+                            <svg aria-hidden="true"><use href="#i-familia"/></svg>
+                            <input id="lead-nome" name="nome" type="text" placeholder="Nome do responsável" aria-label="Nome de quem vai conversar com a equipe" autocomplete="name" required>
+                            <p class="lead-erro" id="lead-nome-erro" hidden>Escreva o seu nome.</p>
+                        </div>
+                        <div class="lead-icone">
+                            <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                            <input id="lead-whatsapp" name="whatsapp" type="tel" inputmode="numeric" placeholder="(79) 99999-9999" aria-label="WhatsApp com DDD" autocomplete="tel-national" maxlength="15" required>
+                            <p class="lead-erro" id="lead-whatsapp-erro" hidden>Confira o número, com DDD.</p>
+                        </div>
+                    </div>
+                </fieldset>
+
                 <button class="botao botao-destaque lead-enviar" type="submit"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Continuar no WhatsApp</button>
-                <p class="lead-nota">Você confirma o envio da mensagem no WhatsApp. Suas respostas vão só para a conversa com a equipe. <a href="politica-de-privacidade.html">Política de privacidade</a></p>
+                <p class="lead-nota"><svg aria-hidden="true"><use href="#i-escudo"/></svg><span>Suas informações serão utilizadas pela nossa equipe para dar continuidade ao atendimento. Elas seguem só na mensagem do WhatsApp, que você confirma por lá. <a href="politica-de-privacidade.html">Política de privacidade</a></span></p>
             </form>
         </div>
 
@@ -768,6 +832,6 @@
 <script src="eventos.js?v=20261126-1" defer></script>
 <script src="consent.js?v=20261126-1" defer></script>
 <script src="script.js?v=20261216-3" defer></script>
-<script src="lead-form.js?v=20261130-1" defer></script>
+<script src="lead-form.js?v=20261216-1" defer></script>
 </body>
 </html>

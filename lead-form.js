@@ -11,6 +11,9 @@
      form_error     tentou enviar com erro
      generate_lead  envio válido            → Meta: Lead · GA4: evento principal
      click_whatsapp seguiu para o WhatsApp  → Meta: Contact
+   Perguntas (sugestão da Júlia, 16/12/2026): quem será atendido, nome e idade do paciente, principal necessidade,
+   cidade e bairro, nome do responsável e WhatsApp. Tudo isso vai só na mensagem do WhatsApp. Para o rastreamento
+   seguem apenas a posição do botão, a origem da visita e "quem será atendido" (que não é dado de saúde).
    O nome nunca vai para o dataLayer. O telefone só embaralhado (SHA-256), para
    as conversões otimizadas do Google Ads, e é apagado logo depois do evento.
 
@@ -27,11 +30,20 @@
     const janela = modal.querySelector(".lead-janela");
     const passo = document.getElementById("lead-passo");
     const sucesso = document.getElementById("lead-sucesso");
+    /* Ordem = ordem das perguntas na tela (é a ordem usada para focar o primeiro erro). */
     const campos = {
         paciente: document.getElementById("lead-paciente"),
+        pnome: form.elements.pnome,
+        idade: form.elements.idade,
+        necessidade: document.getElementById("lead-necessidade"),
+        cidade: form.elements.cidade,
+        bairro: form.elements.bairro,
         nome: form.elements.nome,
         whatsapp: form.elements.whatsapp
     };
+    const marcadas = nome => [...form.querySelectorAll(`input[name="${nome}"]:checked`)].map(el => el.nextElementSibling.textContent.trim());
+    const limpa = valor => valor.trim().replace(/\s+/g, " ");
+    const anos = valor => { const n = parseInt(valor.replace(/\D/g, ""), 10); return n >= 1 && n <= 120 ? n : 0; };
     const valorDe = nome => form.elements[nome]?.value || ""; // nos grupos de opção, devolve a opção marcada
     const textoDaEscolha = nome => form.querySelector(`input[name="${nome}"]:checked`)?.nextElementSibling?.textContent.trim() || "";
     const track = (evento, params) => { if (typeof window.correiaTrack === "function") window.correiaTrack(evento, params); };
@@ -99,9 +111,19 @@
     /* ---------- Validação ---------- */
     const regras = {
         paciente: () => Boolean(valorDe("paciente")),
-        nome: () => campos.nome.value.trim().length >= 2,
+        pnome: () => limpa(campos.pnome.value).length >= 2,
+        idade: () => anos(campos.idade.value) > 0,
+        necessidade: () => marcadas("necessidade").length > 0,
+        cidade: () => limpa(campos.cidade.value).length >= 2,
+        bairro: () => limpa(campos.bairro.value).length >= 2,
+        nome: () => limpa(campos.nome.value).length >= 2,
         whatsapp: () => telefoneValido(campos.whatsapp.value)
     };
+
+    /* Quando o próprio paciente preenche, o "responsável" é ele mesmo: o campo passa a pedir "Seu nome". */
+    campos.paciente.addEventListener("change", () => {
+        campos.nome.placeholder = valorDe("paciente") === "proprio" ? "Seu nome" : "Nome do responsável";
+    });
     const erroDe = nome => document.getElementById(`lead-${nome}-erro`);
 
     function marcarErro(nome, mostrar) {
@@ -193,17 +215,23 @@
         }
 
         const respostas = {
-            nome: campos.nome.value.trim().replace(/\s+/g, " "),
+            nome: limpa(campos.nome.value),
             whatsapp: formatarTelefone(campos.whatsapp.value),
             paciente: valorDe("paciente")
         };
+        // Só para a mensagem do WhatsApp. Nada daqui vai para o rastreamento (a necessidade é dado de saúde).
+        const proprio = respostas.paciente === "proprio";
         const wa = window.correiaWhats || {};
         const mensagem = [
             wa.mensagem ? wa.mensagem(origemBotao) : "Olá! Vim pelo site da Correia e quero agendar uma avaliação de fisioterapia em casa.",
             "",
-            `*Nome:* ${respostas.nome}`,
-            `*WhatsApp:* ${respostas.whatsapp}`,
-            `*Quem será atendido:* ${textoDaEscolha("paciente")}`
+            `*Quem será atendido:* ${textoDaEscolha("paciente")}`,
+            `*Paciente:* ${limpa(campos.pnome.value)}`,
+            `*Idade:* ${anos(campos.idade.value)} anos`,
+            `*Principal necessidade:* ${marcadas("necessidade").join(", ")}`,
+            `*Onde mora:* ${limpa(campos.bairro.value)}, ${limpa(campos.cidade.value)}`,
+            `*${proprio ? "Nome" : "Responsável"}:* ${respostas.nome}`,
+            `*WhatsApp:* ${respostas.whatsapp}`
         ].join("\n");
         const origem = origemDaVisita();
         const numero = wa.numero || (document.querySelector('meta[name="whatsapp-number"]')?.content || "").replace(/\D/g, "");
@@ -229,6 +257,7 @@
         form.reset();
         hashTelefone = telefoneDoHash = "";
         Object.keys(campos).forEach(nome => marcarErro(nome, false));
+        campos.nome.placeholder = "Nome do responsável";
 
         // Confirmação no lugar do formulário, com o link caso o WhatsApp não tenha aberto
         document.getElementById("lead-sucesso-nome").textContent = `, ${respostas.nome.split(" ")[0]}`;
