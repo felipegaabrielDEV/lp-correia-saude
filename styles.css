@@ -516,9 +516,9 @@ html:not(.js) .palavra { opacity: 1; transform: none; }
 /* Equipe: no desktop (>=1024px) as 6 fichas cabem numa linha; no celular e no tablet viram um carrossel horizontal
    com encaixe (scroll-snap), setas e pontos criados pelo script.js. Sem JavaScript, continua rolando com o dedo. */
 @media (max-width: 1023px) {
-    .equipe { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)) 12px; padding: 10px var(--gutter) 22px; }
+    .equipe { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)) 12px; padding: 18px var(--gutter) 22px; }
     .equipe::-webkit-scrollbar { display: none; }
-    .membro { flex: 0 0 clamp(204px, 60vw, 236px); scroll-snap-align: start; }
+    .membro { flex: 0 0 clamp(216px, 64vw, 244px); scroll-snap-align: start; }
 }
 .equipe-nav { display: none; align-items: center; justify-content: center; gap: 14px; margin: 0 0 30px; }
 @media (max-width: 1023px) { .equipe-nav.pronto { display: flex; } }
@@ -530,7 +530,7 @@ html:not(.js) .palavra { opacity: 1; transform: none; }
 .equipe-ponto { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: var(--salvia); opacity: .4; transition: opacity .3s var(--ease), width .3s var(--ease), background .3s var(--ease); cursor: pointer; }
 .equipe-ponto[aria-current="true"] { width: 22px; border-radius: 8px; background: var(--terracota); opacity: 1; }
 .membro { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 22px 14px 18px; background: var(--creme-claro); border: 1px solid var(--linha); border-radius: var(--raio); transition: transform .4s var(--ease), box-shadow .4s var(--ease), opacity .8s var(--ease); }
-.membro-foto { width: 92px; height: 92px; margin-bottom: 12px; transition: transform .5s var(--ease), box-shadow .5s var(--ease); border-radius: 50%; object-fit: cover; border: 3px solid var(--creme); box-shadow: 0 0 0 1px var(--terracota), var(--sombra-leve); }
+.membro-foto { width: 128px; height: 128px; margin-bottom: 14px; transition: transform .5s var(--ease), box-shadow .5s var(--ease); border-radius: 50%; object-fit: cover; border: 3px solid var(--creme); box-shadow: 0 0 0 1px var(--terracota), var(--sombra-leve); }
 .membro-sem-foto { display: block; background: url("assets/marca/simbolo-salvia.webp") center / 46% no-repeat, var(--areia); }
 .membro h4 { margin-bottom: .2em; font-size: 1.18rem; line-height: 1.2; }
 .membro p { margin: 0; font-size: .82rem; color: var(--texto-2); }
@@ -539,6 +539,12 @@ html:not(.js) .palavra { opacity: 1; transform: none; }
 .membro-vago { background: transparent; border-style: dashed; border-color: var(--salvia); }
 @media (hover: hover) { .membro.visivel:hover { transform: translateY(-4px); box-shadow: var(--sombra); border-color: var(--terracota); } .membro.visivel:hover .membro-foto { transform: scale(1.06); box-shadow: 0 0 0 1px var(--terracota), 0 8px 18px rgba(62, 67, 27, .18); } }
 @media (prefers-reduced-motion: reduce) { .membro, .membro-foto { transition: none; } .membro.visivel:hover, .membro.visivel:hover .membro-foto { transform: none; } .equipe { scroll-behavior: auto; } }
+/* Fotos maiores (pedido de 16/12): 128 px no carrossel, 112 px no desktop estreito e 136 px a partir de 1280 px. */
+@media (min-width: 1024px) { .membro-foto { width: 112px; height: 112px; } .equipe::before { top: 78px; } }
+@media (min-width: 1280px) { .membro-foto { width: 136px; height: 136px; } .equipe::before { top: 90px; } }
+/* Destaque da fundadora: contorno terracota e selo "Fundadora" saindo pelo topo do cartão */
+.membro:first-child, .membro:first-child:not(.membro-vago) { border: 1.5px solid var(--terracota); }
+.membro:first-child::before { content: "Fundadora"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); padding: 3px 14px; border-radius: 999px; background: var(--terracota); color: var(--creme-claro); font-size: .72rem; font-weight: 500; letter-spacing: .04em; line-height: 1.5; white-space: nowrap; }
 
 /* ---------- O que nos liga ---------- */
 .valores { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
