@@ -1118,7 +1118,7 @@ body.lead-aberto { overflow: hidden; }
 .sobre-foto > img { position: relative; z-index: 1; }
 /* Celular e tablet: a Júlia vai um pouco para a direita e o avô aparece à esquerda dela. */
 .sobre-foto > img { width: 80%; margin-left: 20%; }
-.sobre-avo { position: absolute; z-index: 0; left: -12%; top: 26%; width: 56%; pointer-events: none; }
+.sobre-avo { position: absolute; z-index: 0; left: -16%; top: 21%; width: 66%; pointer-events: none; }
 .sobre-avo img { display: block; width: 100%; height: auto; aspect-ratio: 420 / 500; object-fit: contain; border-radius: 0; box-shadow: none; background: none; filter: drop-shadow(0 14px 22px rgba(62, 67, 27, .14)); /* duas máscaras: some embaixo e também na borda esquerda (a camisa
        saía cortada reta no limite da foto original) */
     -webkit-mask-image: linear-gradient(#000 70%, transparent 98%), linear-gradient(to right, transparent 0%, #000 16%); -webkit-mask-composite: source-in;
@@ -1132,7 +1132,7 @@ body.lead-aberto { overflow: hidden; }
     .sobre-grade { grid-template-columns: .9fr 1.1fr; gap: 56px; }
     .sobre-foto { justify-self: end; align-self: center; margin-top: 0; width: min(100%, 470px); }
     .sobre-foto > img { width: 100%; margin-left: 0; }
-    .sobre-avo { left: -36%; top: 25%; width: 62%; }
+    .sobre-avo { left: -46%; top: 19%; width: 76%; }
     .sobre-avo-legenda { left: -26%; bottom: 4%; min-width: 230px; padding-left: 40px; }
     .sobre-avo-legenda em { font-size: 1.3rem; }
     .sobre-avo-legenda span { font-size: .95rem; }
@@ -1141,7 +1141,7 @@ body.lead-aberto { overflow: hidden; }
    então a Júlia vai um pouco para a direita e o par fica mais compacto. */
 @media (min-width: 1024px) and (max-width: 1599px) {
     .sobre-foto > img { width: 80%; margin-left: 20%; }
-    .sobre-avo { left: -12%; top: 25%; width: 56%; }
+    .sobre-avo { left: -16%; top: 21%; width: 64%; }
     .sobre-avo-legenda { left: 0; bottom: 4%; min-width: 0; padding-left: 0; }
     .sobre-avo-legenda em { font-size: 1.15rem; }
     .sobre-avo-legenda span { font-size: .85rem; }
