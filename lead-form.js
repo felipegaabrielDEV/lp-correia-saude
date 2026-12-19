@@ -120,6 +120,20 @@
         whatsapp: () => telefoneValido(campos.whatsapp.value)
     };
 
+    /* ---------- Progresso ----------
+       Seis perguntas: quem será atendido, nome, idade, necessidade, onde mora (cidade + bairro) e contato (nome + WhatsApp).
+       Cada uma conta quando está válida. Só mexe na barra; não envia nada a ninguém. */
+    const progresso = document.getElementById("lead-progresso");
+    const preenche = document.getElementById("lead-progresso-preenche");
+    const perguntas = [["paciente"], ["pnome"], ["idade"], ["necessidade"], ["cidade", "bairro"], ["nome", "whatsapp"]];
+    function atualizarProgresso() {
+        const feitas = perguntas.filter(grupo => grupo.every(nome => regras[nome]())).length;
+        if (preenche) preenche.style.width = (feitas / perguntas.length * 100) + "%";
+        if (progresso) progresso.setAttribute("aria-valuenow", String(feitas));
+    }
+    form.addEventListener("input", atualizarProgresso);
+    form.addEventListener("change", atualizarProgresso);
+
     /* Quando o próprio paciente preenche, o "responsável" é ele mesmo: o campo passa a pedir "Seu nome". */
     campos.paciente.addEventListener("change", () => {
         campos.nome.placeholder = valorDe("paciente") === "proprio" ? "Seu nome" : "Nome do responsável";
@@ -167,6 +181,7 @@
         quemAbriu = botao;
         origemBotao = botao.dataset.waOrigin || "sem_posicao";
         comecou = false;
+        atualizarProgresso();
         mostrarPasso(false);
         modal.hidden = false;
         document.body.classList.add("lead-aberto");
@@ -258,6 +273,7 @@
         hashTelefone = telefoneDoHash = "";
         Object.keys(campos).forEach(nome => marcarErro(nome, false));
         campos.nome.placeholder = "Nome do responsável";
+        atualizarProgresso();
 
         // Confirmação no lugar do formulário, com o link caso o WhatsApp não tenha aberto
         document.getElementById("lead-sucesso-nome").textContent = `, ${respostas.nome.split(" ")[0]}`;
