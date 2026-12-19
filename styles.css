@@ -1107,3 +1107,20 @@ body.lead-aberto { overflow: hidden; }
 /* Caixinha de "Outro motivo": aparece logo abaixo das opções, no mesmo estilo dos demais campos */
 .lead-outro { margin-top: 4px; }
 .lead-outro[hidden] { display: none; }
+
+/* =====================================================================
+   QUEM SOMOS: memória de família (foto do avô da Júlia, 19/12/2026)
+   Retrato pequeno em arco, sobre o símbolo C, à esquerda e abaixo da
+   Júlia: ela segue em destaque; ele aparece como origem da história.
+   Para mexer no tamanho: width de .sobre-memoria. Na posição: left/bottom.
+   ===================================================================== */
+.sobre-memoria { position: absolute; z-index: 2; left: -2%; bottom: 3%; width: 36%; display: flex; flex-direction: column; padding: 7px 7px 0; background: var(--creme-claro); border: 1px solid var(--linha); border-radius: 140px 140px 16px 16px; box-shadow: 0 16px 34px rgba(44, 48, 18, .16); }
+.sobre-memoria-foto { display: block; overflow: hidden; border-radius: 134px 134px 10px 10px; background: radial-gradient(120% 90% at 50% 30%, #EDE6D2 0%, #D9D3BA 100%); box-shadow: inset 0 0 0 1px rgba(167, 111, 78, .35); }
+.sobre-memoria-foto img { display: block; width: 100%; height: auto; aspect-ratio: 300 / 323; object-fit: cover; object-position: center bottom; filter: saturate(.82) sepia(.08) contrast(1.02); -webkit-mask-image: none; mask-image: none; border-radius: 0; box-shadow: none; }
+.sobre-memoria-legenda { display: flex; flex-direction: column; gap: 2px; padding: 9px 6px 11px; text-align: center; }
+.sobre-memoria-legenda em { font-family: var(--fonte-titulo); font-style: italic; font-size: .84rem; color: var(--terracota-escuro); line-height: 1.2; }
+.sobre-memoria-nome { font-size: .68rem; line-height: 1.35; letter-spacing: .02em; color: var(--texto-2); }
+@media (min-width: 1024px) {
+    .sobre-memoria { left: -20%; bottom: 8%; width: 196px; }
+    .sobre-memoria-legenda em { font-size: 1.02rem; }
+}
