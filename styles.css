@@ -1109,30 +1109,37 @@ body.lead-aberto { overflow: hidden; }
 .lead-outro[hidden] { display: none; }
 
 /* =====================================================================
-   QUEM SOMOS: memória de família (foto do avô da Júlia, 19/12/2026)
-   Retrato pequeno em arco, sobre o símbolo C, à esquerda e abaixo da
-   Júlia: ela segue em destaque; ele aparece como origem da história.
-   Para mexer no tamanho: width de .sobre-memoria. Na posição: left/bottom.
+   QUEM SOMOS: Júlia e o avô, Paulo Correia (19/12/2026)
+   Como na referência aprovada: ele recortado, atrás e à esquerda dela,
+   com a base sumindo no fundo; legenda em itálico com um fio fino.
+   Camadas: símbolo C (z -1) < avô (z 0) < Júlia (z 1).
+   Para mexer: tamanho em width de .sobre-avo; posição em left/top.
    ===================================================================== */
-.sobre-memoria { position: absolute; z-index: 2; left: -3%; bottom: 2%; width: 40%; display: flex; flex-direction: column; padding: 8px 8px 0; background: var(--creme-claro); border: 1px solid var(--linha); border-radius: 200px 200px 18px 18px; box-shadow: 0 22px 44px -8px rgba(44, 48, 18, .24); }
-.sobre-memoria-foto { display: block; overflow: hidden; border-radius: 192px 192px 12px 12px; box-shadow: inset 0 0 0 1px rgba(167, 111, 78, .4); }
-.sobre-memoria-foto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 30%; filter: none; -webkit-mask-image: none; mask-image: none; border-radius: 0; box-shadow: none; }
-.sobre-memoria-legenda { display: flex; flex-direction: column; gap: 2px; padding: 9px 6px 11px; text-align: center; }
-.sobre-memoria-legenda em { font-family: var(--fonte-titulo); font-style: italic; font-size: 1rem; color: var(--oliva); line-height: 1.2; }
-.sobre-memoria-nome { font-size: .72rem; line-height: 1.35; letter-spacing: .02em; color: var(--texto-2); }
+.sobre-foto > img { position: relative; z-index: 1; }
+/* Celular e tablet: a Júlia vai um pouco para a direita e o avô aparece à esquerda dela. */
+.sobre-foto > img { width: 80%; margin-left: 20%; }
+.sobre-avo { position: absolute; z-index: 0; left: -12%; top: 26%; width: 56%; pointer-events: none; }
+.sobre-avo img { display: block; width: 100%; height: auto; aspect-ratio: 420 / 389; object-fit: contain; border-radius: 0; box-shadow: none; background: none; filter: drop-shadow(0 14px 22px rgba(62, 67, 27, .14)); -webkit-mask-image: linear-gradient(#000 58%, transparent 92%); mask-image: linear-gradient(#000 58%, transparent 92%); }
+.sobre-avo-legenda { position: absolute; z-index: 2; left: 0; bottom: 20%; display: flex; flex-direction: column; gap: 2px; padding-top: 8px; min-width: 42%; border-top: 1px solid rgba(167, 111, 78, .55); text-align: left; }
+.sobre-avo-legenda em { font-family: var(--fonte-titulo); font-style: italic; font-size: .98rem; line-height: 1.2; color: var(--oliva); }
+.sobre-avo-legenda span { font-family: var(--fonte-titulo); font-style: italic; font-size: .74rem; line-height: 1.3; color: var(--texto-2); }
 @media (min-width: 1024px) {
-    /* Composição da referência aprovada: Júlia mais à direita, perto do texto,
-       e o retrato do avô à esquerda, menor que ela, sobrepondo de leve. */
-    .sobre-grade { grid-template-columns: 1fr 1fr; gap: 40px; }
-    .sobre-foto { justify-self: end; align-self: start; margin-top: 10px; }
-    .sobre-memoria { left: -22%; bottom: 8%; width: 214px; }
-    .sobre-memoria-legenda { padding: 12px 6px 14px; }
-    .sobre-memoria-legenda em { font-size: 1.32rem; }
-    .sobre-memoria-nome { font-size: .86rem; }
+    .sobre-grade { grid-template-columns: 1.1fr .9fr; gap: 48px; }
+    .sobre-foto { justify-self: end; align-self: start; margin-top: 10px; width: min(100%, 500px); }
+    .sobre-foto > img { width: 100%; margin-left: 0; }
+    .sobre-avo { left: -36%; top: 25%; width: 62%; }
+    .sobre-avo-legenda { left: -26%; bottom: 14%; min-width: 230px; padding-left: 40px; }
+    .sobre-avo-legenda em { font-size: 1.3rem; }
+    .sobre-avo-legenda span { font-size: .95rem; }
 }
-/* Notebooks menores: não há espaço à esquerda da Júlia, então o retrato
-   do avô encolhe e entra um pouco mais sobre a foto dela. */
+/* Notebooks menores: pouco espaço à esquerda, então o par fica mais compacto. */
 @media (min-width: 1024px) and (max-width: 1279px) {
-    .sobre-memoria { left: -3%; width: 176px; }
-    .sobre-memoria-legenda em { font-size: 1.12rem; }
+    .sobre-grade { grid-template-columns: 1fr 1fr; gap: 36px; }
+    .sobre-foto { width: min(100%, 420px); }
+    .sobre-foto > img { width: 80%; margin-left: 20%; }
+    .sobre-avo { left: -14%; top: 25%; width: 54%; }
+    .sobre-avo-legenda { left: 0; bottom: 16%; min-width: 0; padding-left: 0; }
+    .sobre-avo-legenda em { font-size: 1.1rem; }
+    .sobre-avo-legenda span { font-size: .82rem; }
+}
 }
