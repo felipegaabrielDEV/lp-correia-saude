@@ -120,6 +120,16 @@
         whatsapp: () => telefoneValido(campos.whatsapp.value)
     };
 
+    /* "Outro motivo": ao marcar, abre uma caixinha para a pessoa descrever (opcional). Ao desmarcar, fecha e apaga o texto. */
+    const outroMarca = form.querySelector('input[name="necessidade"][value="outro"]');
+    const outroCaixa = document.getElementById("lead-outro");
+    const outroTexto = form.elements.outro;
+    const sincronizarOutro = () => {
+        outroCaixa.hidden = !outroMarca.checked;
+        if (!outroMarca.checked) outroTexto.value = "";
+    };
+    outroMarca.addEventListener("change", () => { sincronizarOutro(); if (outroMarca.checked) outroTexto.focus({ preventScroll: false }); });
+
     /* Quando o próprio paciente preenche, o "responsável" é ele mesmo: o campo passa a pedir "Seu nome". */
     campos.paciente.addEventListener("change", () => {
         campos.nome.placeholder = valorDe("paciente") === "proprio" ? "Seu nome" : "Nome do responsável";
@@ -228,7 +238,7 @@
             `*Quem será atendido:* ${textoDaEscolha("paciente")}`,
             `*Paciente:* ${limpa(campos.pnome.value)}`,
             `*Idade:* ${anos(campos.idade.value)} anos`,
-            `*Principal necessidade:* ${marcadas("necessidade").join(", ")}`,
+            `*Principal necessidade:* ${marcadas("necessidade").map(n => (n === "Outro motivo" && limpa(outroTexto.value)) ? `Outro motivo (${limpa(outroTexto.value)})` : n).join(", ")}`,
             `*Onde mora:* ${limpa(campos.bairro.value)}, ${limpa(campos.cidade.value)}`,
             `*${proprio ? "Nome" : "Responsável"}:* ${respostas.nome}`,
             `*WhatsApp:* ${respostas.whatsapp}`
@@ -255,6 +265,7 @@
         if (aba) aba.opener = null;
         else window.location.href = url; // o navegador bloqueou a nova aba: abre na mesma
         form.reset();
+        sincronizarOutro();
         hashTelefone = telefoneDoHash = "";
         Object.keys(campos).forEach(nome => marcarErro(nome, false));
         campos.nome.placeholder = "Nome do responsável";

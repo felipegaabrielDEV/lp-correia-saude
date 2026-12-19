@@ -1103,3 +1103,7 @@ body.lead-aberto { overflow: hidden; }
 }
 /* telas muito estreitas: tudo em uma coluna */
 @media (max-width: 359px) { .lead-marcas, .lead-dupla { grid-template-columns: 1fr; } }
+
+/* Caixinha de "Outro motivo": aparece logo abaixo das opções, no mesmo estilo dos demais campos */
+.lead-outro { margin-top: 4px; }
+.lead-outro[hidden] { display: none; }
