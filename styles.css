@@ -585,8 +585,8 @@ a.rodape-link:hover { color: var(--creme); text-decoration: underline; }
 .rodape-base a { min-height: 44px; }
 
 /* ---------- Botão flutuante ---------- */
-.whats-flutuante { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 800; width: 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; background: var(--oliva); color: var(--creme); box-shadow: 0 14px 30px -10px rgba(62, 67, 27, .7), 0 4px 12px rgba(0, 0, 0, .18); transition: transform .3s var(--ease), opacity .3s; }
-.whats-flutuante::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--terracota); animation: pulsa 2.6s var(--ease) infinite; pointer-events: none; }
+.whats-flutuante { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 800; width: 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; background: #25D366; color: #fff; /* verde oficial do WhatsApp */ box-shadow: 0 14px 30px -10px rgba(37, 211, 102, .6), 0 4px 12px rgba(0, 0, 0, .18); transition: transform .3s var(--ease), opacity .3s; }
+.whats-flutuante::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25D366; animation: pulsa 2.6s var(--ease) infinite; pointer-events: none; }
 @keyframes pulsa { from { transform: scale(1); opacity: .8; } to { transform: scale(1.7); opacity: 0; } }
 .whats-flutuante svg { width: 30px; height: 30px; }
 @media (hover: hover) { .whats-flutuante:hover { transform: scale(1.07); } }
